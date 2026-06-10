@@ -1,4 +1,5 @@
 from argus.models.item import *
+from random import randint
 
 class Weapon(Item):
 
@@ -13,7 +14,13 @@ class Weapon(Item):
 
     def _damage(self):
         """
-        Override this method
-        :return:
+        Calculate the damage dealt by this weapon.
+
+        Rolls a random value between 1 and the weapon's attack rating
+        (inclusive). Subclasses may override this method to implement
+        weapon-specific damage formulas.
+
+        :return: the rolled damage value
         """
-        self.damage = None
+        self.damage = randint(1, max(1, self.attack))
+        return self.damage
